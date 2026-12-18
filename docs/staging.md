@@ -6,8 +6,11 @@ connected (no prod path exists in this repo).
 
 ## Trigger and shape
 
-`.github/workflows/build-and-deploy.yaml` runs on `push` to `develop` and on
-`workflow_dispatch` (guarded to `develop`). Two sequential jobs:
+[The staging workflow](../.github/workflows/build-and-deploy.yaml) is configured for
+pushes to `develop` and manual dispatch. **Staging deployment is paused.** Both jobs
+have a false condition and are skipped, including on manual runs.
+
+When staging is active, the workflow runs these two jobs in sequence:
 
 1. **apply-anvil** — `kubectl apply -k k8s/stg-anvil` through the
    `HerodotusDev/cicd` `cluster-access` action (WireGuard tunnel +
